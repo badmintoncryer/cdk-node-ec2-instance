@@ -4,6 +4,8 @@
 
 ### NodeJsInstance <a name="NodeJsInstance" id="cdk-node-ec2-instance.NodeJsInstance"></a>
 
+- *Implements:* constructs.IConstruct, constructs.IDependable, aws-cdk-lib.IResource, aws-cdk-lib.aws_ec2.IInstance, aws-cdk-lib.aws_ec2.IConnectable, aws-cdk-lib.aws_iam.IGrantable
+
 Create an EC2 instance with Node.js installed.
 
 #### Initializers <a name="Initializers" id="cdk-node-ec2-instance.NodeJsInstance.Initializer"></a>
@@ -45,6 +47,7 @@ new NodeJsInstance(scope: Construct, id: string, props: NodeJsInstanceProps)
 | **Name** | **Description** |
 | --- | --- |
 | <code><a href="#cdk-node-ec2-instance.NodeJsInstance.toString">toString</a></code> | Returns a string representation of this construct. |
+| <code><a href="#cdk-node-ec2-instance.NodeJsInstance.with">with</a></code> | Applies one or more mixins to this construct. |
 | <code><a href="#cdk-node-ec2-instance.NodeJsInstance.applyRemovalPolicy">applyRemovalPolicy</a></code> | Apply the given removal policy to this resource. |
 | <code><a href="#cdk-node-ec2-instance.NodeJsInstance.addSecurityGroup">addSecurityGroup</a></code> | Add the security group to the instance. |
 | <code><a href="#cdk-node-ec2-instance.NodeJsInstance.addToRolePolicy">addToRolePolicy</a></code> | Adds a statement to the IAM role assumed by the instance. |
@@ -59,6 +62,27 @@ public toString(): string
 ```
 
 Returns a string representation of this construct.
+
+##### `with` <a name="with" id="cdk-node-ec2-instance.NodeJsInstance.with"></a>
+
+```typescript
+public with(mixins: ...IMixin[]): IConstruct
+```
+
+Applies one or more mixins to this construct.
+
+Mixins are applied in order. The list of constructs is captured at the
+start of the call, so constructs added by a mixin will not be visited.
+Use multiple `with()` calls if subsequent mixins should apply to added
+constructs.
+
+###### `mixins`<sup>Required</sup> <a name="mixins" id="cdk-node-ec2-instance.NodeJsInstance.with.parameter.mixins"></a>
+
+- *Type:* ...constructs.IMixin[]
+
+The mixins to apply.
+
+---
 
 ##### `applyRemovalPolicy` <a name="applyRemovalPolicy" id="cdk-node-ec2-instance.NodeJsInstance.applyRemovalPolicy"></a>
 
@@ -115,7 +139,7 @@ Adds a statement to the IAM role assumed by the instance.
 ##### `addUserData` <a name="addUserData" id="cdk-node-ec2-instance.NodeJsInstance.addUserData"></a>
 
 ```typescript
-public addUserData(commands: string): void
+public addUserData(commands: ...string[]): void
 ```
 
 Add command to the startup script of the instance.
@@ -124,7 +148,7 @@ The command must be in the scripting language supported by the instance's OS (i.
 
 ###### `commands`<sup>Required</sup> <a name="commands" id="cdk-node-ec2-instance.NodeJsInstance.addUserData.parameter.commands"></a>
 
-- *Type:* string
+- *Type:* ...string[]
 
 ---
 
@@ -138,7 +162,7 @@ The command must be in the scripting language supported by the instance's OS (i.
 
 ---
 
-##### ~~`isConstruct`~~ <a name="isConstruct" id="cdk-node-ec2-instance.NodeJsInstance.isConstruct"></a>
+##### `isConstruct` <a name="isConstruct" id="cdk-node-ec2-instance.NodeJsInstance.isConstruct"></a>
 
 ```typescript
 import { NodeJsInstance } from 'cdk-node-ec2-instance'
@@ -147,6 +171,20 @@ NodeJsInstance.isConstruct(x: any)
 ```
 
 Checks if `x` is a construct.
+
+Use this method instead of `instanceof` to properly detect `Construct`
+instances, even when the construct library is symlinked.
+
+Explanation: in JavaScript, multiple copies of the `constructs` library on
+disk are seen as independent, completely different libraries. As a
+consequence, the class `Construct` in each copy of the `constructs` library
+is seen as a different class, and an instance of one class will not test as
+`instanceof` the other class. `npm install` will not create installations
+like this, but users may manually symlink construct libraries together or
+use a monorepo tool: in those cases, multiple copies of the `constructs`
+library can be accidentally installed, and `instanceof` will behave
+unpredictably. It is safest to avoid using `instanceof`, and using
+this type-testing method instead.
 
 ###### `x`<sup>Required</sup> <a name="x" id="cdk-node-ec2-instance.NodeJsInstance.isConstruct.parameter.x"></a>
 
